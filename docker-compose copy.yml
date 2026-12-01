@@ -9,9 +9,13 @@ services:
     command: sh -c "until nc -z -w 2 mongo 27017 && echo 'mongo is ready for connections' && node artifacts/db-reset.js && npm start; do sleep 2; done"
     ports:
       - "4000:4000"
+    cap_drop:
+      - NET_RAW
 
   mongo:
     image: mongo:4.4
     user: mongodb
+    cap_drop:
+      - NET_RAW
     expose:
       - 27017
