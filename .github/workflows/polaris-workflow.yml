@@ -74,4 +74,4 @@ jobs:
           echo "BRIDGE_CLI_INSTALL_DIR=$(find "$RUNNER_TEMP" -type f -name bridge-cli | head -n1)" >> "$GITHUB_ENV"
 
       - name: Polaris Scan
-        run: ${{ env.BRIDGE_CLI_INSTALL_DIR }} --stage polaris
+        run: ${{ env.BRIDGE_CLI_INSTALL_DIR }} --stage polaris --diagnostics
